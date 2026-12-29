@@ -20,7 +20,7 @@ import {
   X,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { api } from '../services/api'
+import { api, isDemoSandbox } from '../services/api'
 import { NotificationItem } from '../types'
 
 const NAV_ITEMS = [
@@ -174,6 +174,14 @@ export const AppLayout: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3 relative">
+            {isDemoSandbox && (
+              <span
+                title="Running statically in browser sandbox with DEMO DATA. Set VITE_API_BASE_URL to connect a live FastAPI backend."
+                className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/35"
+              >
+                Browser Sandbox · Demo Data
+              </span>
+            )}
             <button
               onClick={() => {
                 setNotifOpen(!notifOpen)
