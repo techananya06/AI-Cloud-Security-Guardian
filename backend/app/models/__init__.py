@@ -1,0 +1,38 @@
+"""Re-export all ORM models for convenient imports and Alembic discovery."""
+from app.models.models import (
+    Organization,
+    User,
+    CloudAccount,
+    CloudRegion,
+    CloudResource,
+    SecurityRule,
+    ScanJob,
+    ScanResult,
+    SecurityFinding,
+    RemediationAction,
+    ComplianceControl,
+    ComplianceResult,
+    AIAnalysisHistory,
+    Notification,
+    AuditLog,
+    GeneratedReport,
+)
+
+__all__ = [
+    "Organization",
+    "User",
+    "CloudAccount",
+    "CloudRegion",
+    "CloudResource",
+    "SecurityRule",
+    "ScanJob",
+    "ScanResult",
+    "SecurityFinding",
+    "RemediationAction",
+    "ComplianceControl",
+    "ComplianceResult",
+    "AIAnalysisHistory",
+    "Notification",
+    "AuditLog",
+    "GeneratedReport",
+]
