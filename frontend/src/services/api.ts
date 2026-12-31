@@ -1,11 +1,17 @@
 import axios from 'axios'
+import { demoSandboxAdapter } from './demoAdapter'
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || '/api'
+const configuredApiUrl = import.meta.env.VITE_API_BASE_URL
+export const isDemoSandbox =
+  import.meta.env.VITE_DEMO_SANDBOX === 'true' && !configuredApiUrl
+
+const baseURL = configuredApiUrl || '/api'
 
 export const api = axios.create({
   baseURL,
   headers: { 'Content-Type': 'application/json' },
-  withCredentials: true,
+  withCredentials: !isDemoSandbox,
+  adapter: isDemoSandbox ? demoSandboxAdapter : undefined,
 })
 
 api.interceptors.request.use((config) => {
@@ -19,10 +25,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401 && !window.location.pathname.startsWith('/login') && !window.location.pathname.startsWith('/register') && window.location.pathname !== '/') {
+    const hashPath = window.location.hash.replace(/^#/, '') || '/'
+    const isAuthRoute = hashPath.startsWith('/login') || hashPath.startsWith('/register') || hashPath === '/'
+    if (err.response?.status === 401 && !isAuthRoute) {
       localStorage.removeItem('guardian_token')
       localStorage.removeItem('guardian_user')
-      window.location.href = '/login'
+      window.location.hash = '#/login'
     }
     return Promise.reject(err)
   }
